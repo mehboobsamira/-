@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Love Journey – 20 Locked Levels ❤️</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{margin:0;font-family:'Segoe UI',sans-serif;background:#0f0f14;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh}
+
+.card{width:95%;max-width:520px;background:linear-gradient(135deg,#ff5f8a,#ff9a9e);border-radius:24px;padding:26px;box-shadow:0 20px 45px rgba(0,0,0,.55);animation:fade .6s}
+
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+h1{margin-top:0}
+
+p{font-size:17px;line-height:1.6}
+
+input,button,select{width:100%;padding:12px;border:none;border-radius:14px;margin-top:12px;font-size:16px}
+
+button{background:#fff;color:#ff3f6c;font-weight:600;cursor:pointer}
+
+button:disabled{opacity:.5}
+
+.small{font-size:14px;opacity:.9}
+
+.dark{background:linear-gradient(135deg,#1a1a2e,#16213e)}
+
+</style>
+
+</head>
+
+<body><div class="card" id="game"></div><script>
+
+let level=1;
+
+let memory={};
+
+
+
+const levels={
+
+1:{title:'Level 1 – First Touch',text:'When you think of me, what emotion touches your heart first?',type:'input',hint:'One word emotion',check:v=>v.length>2,save:v=>memory.l1=v},
+
+2:{title:'Level 2 – Attraction',text:'What pulls you closer to me?',type:'select',options:['My eyes','My voice','My care'],save:v=>memory.l2=v},
+
+3:{title:'Level 3 – Smile & Jokes',text:'If I tell a silly joke, what would you do?',type:'select',options:['Smile quietly','Laugh loudly','Tease me back'],save:v=>memory.l3=v},
+
+4:{title:'Level 4 – Miss You',text:'When do you miss me the most?',type:'input',hint:'Late night, anytime…',check:v=>v.length>3,save:v=>memory.l4=v},
+
+5:{title:'Level 5 – Possessive Love',text:'Finish this line: You are only…',type:'select',options:['Mine','My heart','My person'],save:v=>memory.l5=v},
+
+6:{title:'Level 6 – Care',text:'If I am not feeling well, what will you do?',type:'input',hint:'Your care…',check:v=>v.length>4,save:v=>memory.l6=v},
+
+7:{title:'Level 7 – Cry',text:'If I cry silently, what would you offer me?',type:'select',options:['A hug','Listening','Staying beside'],save:v=>memory.l7=v},
+
+8:{title:'Level 8 – Sad Phase',text:'We fight. What do you choose?',type:'select',options:['Talk calmly','Walk away','Stay angry'],correct:0,save:v=>memory.l8=v},
+
+9:{title:'Level 9 – Apology',text:'How would you say sorry to me?',type:'input',hint:'Your apology…',check:v=>v.length>4,save:v=>memory.l9=v},
+
+10:{title:'Level 10 – Deep Love',text:'Complete: You are my…',type:'select',options:['Habit','Home','Peace'],save:v=>memory.l10=v},
+
+11:{title:'Level 11 – Desire',text:'Closeness for me means…',type:'select',options:['Holding hands','Forehead kiss','Sitting close'],save:v=>memory.l11=v},
+
+12:{title:'Level 12 – Night Thoughts',text:'At night, what do you whisper in your heart?',type:'input',hint:'Soft words…',check:v=>v.length>4,save:v=>memory.l12=v,theme:'dark'},
+
+13:{title:'Level 13 – Protection',text:'When the world is heavy, what will you be for me?',type:'select',options:['Shield','Strength','Home'],save:v=>memory.l13=v},
+
+14:{title:'Level 14 – Dreams',text:'One future dream you see with me?',type:'input',hint:'A shared dream…',check:v=>v.length>4,save:v=>memory.l14=v},
+
+15:{title:'Level 15 – Fear of Loss',text:'If you fear losing me, what would you do?',type:'select',options:['Hold tighter','Talk honestly','Never give up'],save:v=>memory.l15=v},
+
+16:{title:'Level 16 – Trust Test',text:'Someone flirts with me. You…',type:'select',options:['Trust me','Fight','Leave'],correct:0,save:v=>memory.l16=v},
+
+17:{title:'Level 17 – Forever Choice',text:'Choose one word for us.',type:'select',options:['Temporary','Forever','Uncertain'],correct:1,save:v=>memory.l17=v},
+
+18:{title:'Level 18 – Soulmate',text:'Do you believe we met by fate?',type:'select',options:['Yes','Absolutely','Always'],save:v=>memory.l18=v},
+
+19:{title:'Level 19 – Promise',text:'Write one promise you will never break.',type:'input',hint:'Your vow…',check:v=>v.length>5,save:v=>memory.l19=v},
+
+20:{title:'Level 20 – Ending',text:'You unlocked my whole heart ❤️',end:true}
+
+};
+
+
+
+function render(){
+
+ const g=document.getElementById('game');
+
+ const l=levels[level];
+
+ if(l.theme==='dark') g.classList.add('dark'); else g.classList.remove('dark');
+
+ if(l.end){
+
+ g.innerHTML=`<h1>❤️ Journey Complete ❤️</h1>
+
+ <p>You unlocked every level with honesty.</p>
+
+ <p><b>Your Journey:</b></p>
+
+ <p>${Object.values(memory).join(' • ')}</p>
+
+ <p style="margin-top:15px">You didn’t play a game.</p>
+
+ <p>You unlocked my whole heart ❤️</p>`;
+
+ return;
+
+ }
+
+ let input='';
+
+ if(l.type==='input') input=`<input id="ans" placeholder="${l.hint||''}">`;
+
+ if(l.type==='select'){
+
+ input=`<select id="ans">${l.options.map(o=>`<option>${o}</option>`).join('')}</select>`;
+
+ }
+
+ g.innerHTML=`<h1>${l.title}</h1><p>${l.text}</p>${input}
+
+ <button onclick="next()">Unlock Next Level 🔓</button>
+
+ <p class="small">Complete this level to continue.</p>`;
+
+}
+
+
+
+function next(){
+
+ const l=levels[level];
+
+ const v=document.getElementById('ans')?.value||'';
+
+ if(l.correct!==undefined && l.options[l.correct]!==v){alert('Wrong choice. This level remains locked.');return;}
+
+ if(l.check && !l.check(v)){alert('Answer honestly to unlock.');return;}
+
+ if(l.save) l.save(v);
+
+ level++;
+
+ render();
+
+}
+
+
+
+render();
+
+</script></body>
+
+</html>
